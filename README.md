@@ -14,14 +14,14 @@
 
 到 Rime [官网](https://rime.im/) 或 app 商店下载安装 Rime 输入法应用。然后：
 
-1. 下载 [雾凇拼音](https://github.com/iDvel/rime-ice/releases/latest/download/full.zip) 压缩包；
+1. 下载雾凇拼音压缩包：[GitHub 官方](https://github.com/iDvel/rime-ice/releases/latest/download/full.zip) | [大陆镜像加速](https://mirror.nju.edu.cn/github-release/iDvel/rime-ice/LatestRelease/full.zip)；
 2. **清空**输入法用户目录[^2]内的全部文件，再将压缩包内的所有文件复制进去；
 3. 重新部署。
 
 部署完成后就可以打字了。按 <kbd>F4</kbd> 可以切换输入方案或开关各项功能。重做以上三步可以更新/还原雾凇拼音。
 
 <details>
-<summary>雾凇拼音也支持命令行自动安装、打补丁和配置语法模型。</summary>
+<summary>有技术背景的用户，推荐使用命令行。支持自动打补丁并配置语法模型。</summary>
 
 ```bash
 # 需要安装 git 及 bash
@@ -35,7 +35,7 @@ git clone https://github.com/rime/plum.git plum
 # 如使用其他客户端请手动指定 rime_dir 变量为对应的用户目录。
 # e.g. rime_dir="$HOME/.config/fcitx5/rime" bash rime-install iDvel/rime-ice
 cd ~/plum
-bash rime-install iDvel/rime-ice
+bash rime-install iDvel/rime-ice --deploy
 
 # 3. 双拼用户额外执行，全拼用户跳过。替换「double_pinyin_flypy」为你使用的方案
 bash rime-install iDvel/rime-ice:others/recipes/config:schema=double_pinyin_flypy
@@ -43,7 +43,7 @@ bash rime-install iDvel/rime-ice:others/recipes/config:schema=double_pinyin_flyp
 # 4. 如需万象语法模型，额外执行。替换「rime_ice」为你使用的方案
 bash rime-install iDvel/rime-ice:others/recipes/grammar:schema=rime_ice
 
-# 5. 重新部署
+# 5. 如果执行了第 3 或第 4 步，请在输入法前端重新部署一次。
 
 # 方案名称
 # rime_ice（雾凇拼音、全拼）
